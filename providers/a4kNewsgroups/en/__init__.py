@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 from . import direct
+from . import usenet
 
 
 def get_torrent():
@@ -16,3 +17,7 @@ def get_adaptive():
 
 def get_direct():
     return direct.__all__
+
+
+def get_usenet():
+    return usenet.__all__

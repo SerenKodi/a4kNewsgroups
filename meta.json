@@ -1,8 +1,8 @@
 {
   "author": "a4k-openproject",
-  "version": "1.4.1",
+  "version": "2.0.0",
   "name": "a4kNewsgroups",
-  "update_directory": "https://www.github.com/SerenKodi/a4kNewsgroups/archive/",
+  "update_directory": "https://github.com/SerenKodi/a4kNewsgroups/releases/latest/download/",
   "remote_meta": "https://raw.githubusercontent.com/SerenKodi/a4kNewsgroups/main/meta.json",
   "seren_version": "3.0.0",
   "setup_extension": "configure.py",
@@ -22,6 +22,151 @@
       "default": "",
       "visible": true,
       "label": "EasyNews Password"
+    },
+    {
+      "id": "newznab1.enabled",
+      "type": "bool",
+      "default": "False",
+      "visible": true,
+      "label": "Newznab Indexer 1 Enabled"
+    },
+    {
+      "id": "newznab1.name",
+      "type": "str",
+      "default": "Newznab 1",
+      "visible": true,
+      "label": "Newznab Indexer 1 Name"
+    },
+    {
+      "id": "newznab1.url",
+      "type": "str",
+      "default": "",
+      "visible": true,
+      "label": "Newznab Indexer 1 API URL"
+    },
+    {
+      "id": "newznab1.apikey",
+      "type": "str",
+      "sensitive": true,
+      "default": "",
+      "visible": true,
+      "label": "Newznab Indexer 1 API Key"
+    },
+    {
+      "id": "newznab2.enabled",
+      "type": "bool",
+      "default": "False",
+      "visible": true,
+      "label": "Newznab Indexer 2 Enabled"
+    },
+    {
+      "id": "newznab2.name",
+      "type": "str",
+      "default": "Newznab 2",
+      "visible": true,
+      "label": "Newznab Indexer 2 Name"
+    },
+    {
+      "id": "newznab2.url",
+      "type": "str",
+      "default": "",
+      "visible": true,
+      "label": "Newznab Indexer 2 API URL"
+    },
+    {
+      "id": "newznab2.apikey",
+      "type": "str",
+      "sensitive": true,
+      "default": "",
+      "visible": true,
+      "label": "Newznab Indexer 2 API Key"
+    },
+    {
+      "id": "newznab3.enabled",
+      "type": "bool",
+      "default": "False",
+      "visible": true,
+      "label": "Newznab Indexer 3 Enabled"
+    },
+    {
+      "id": "newznab3.name",
+      "type": "str",
+      "default": "Newznab 3",
+      "visible": true,
+      "label": "Newznab Indexer 3 Name"
+    },
+    {
+      "id": "newznab3.url",
+      "type": "str",
+      "default": "",
+      "visible": true,
+      "label": "Newznab Indexer 3 API URL"
+    },
+    {
+      "id": "newznab3.apikey",
+      "type": "str",
+      "sensitive": true,
+      "default": "",
+      "visible": true,
+      "label": "Newznab Indexer 3 API Key"
+    },
+    {
+      "id": "newznab4.enabled",
+      "type": "bool",
+      "default": "False",
+      "visible": true,
+      "label": "Newznab Indexer 4 Enabled"
+    },
+    {
+      "id": "newznab4.name",
+      "type": "str",
+      "default": "Newznab 4",
+      "visible": true,
+      "label": "Newznab Indexer 4 Name"
+    },
+    {
+      "id": "newznab4.url",
+      "type": "str",
+      "default": "",
+      "visible": true,
+      "label": "Newznab Indexer 4 API URL"
+    },
+    {
+      "id": "newznab4.apikey",
+      "type": "str",
+      "sensitive": true,
+      "default": "",
+      "visible": true,
+      "label": "Newznab Indexer 4 API Key"
+    },
+    {
+      "id": "newznab5.enabled",
+      "type": "bool",
+      "default": "False",
+      "visible": true,
+      "label": "Newznab Indexer 5 Enabled"
+    },
+    {
+      "id": "newznab5.name",
+      "type": "str",
+      "default": "Newznab 5",
+      "visible": true,
+      "label": "Newznab Indexer 5 Name"
+    },
+    {
+      "id": "newznab5.url",
+      "type": "str",
+      "default": "",
+      "visible": true,
+      "label": "Newznab Indexer 5 API URL"
+    },
+    {
+      "id": "newznab5.apikey",
+      "type": "str",
+      "sensitive": true,
+      "default": "",
+      "visible": true,
+      "label": "Newznab Indexer 5 API Key"
     }
   ]
 }
