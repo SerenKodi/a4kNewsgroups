@@ -99,12 +99,14 @@ class sources:
         query = "".join([c for c in unicodedata.normalize("NFKD", query) if unicodedata.category(c) != "Mn"])
 
         self.search_params["gps"] = query
-        results = requests.get(
+        response = requests.get(
             self.query_link,
             params=self.search_params,
             headers=self.auth,
             timeout=20,
-        ).json()
+        )
+        response.raise_for_status()
+        results = response.json()
 
         down_url = results.get("downURL")
         dl_farm = results.get("dlFarm")
@@ -180,6 +182,9 @@ class sources:
                 return self._return_results("episode", sources)
             except PreemptiveCancellation:
                 return self._return_results("episode", sources, preemptive=True)
+            except (requests.exceptions.RequestException, ValueError) as err:
+                common.log(f"a4kNewsgroups.episode.easynews: request failed - {err}", "warning")
+                return self._return_results("episode", sources)
 
     def movie(self, title, year, imdb, simple_info, info):
         self.start_time = time.time()
@@ -206,6 +211,9 @@ class sources:
             return self._return_results("movie", sources)
         except PreemptiveCancellation:
             return self._return_results("movie", sources, preemptive=True)
+        except (requests.exceptions.RequestException, ValueError) as err:
+            common.log(f"a4kNewsgroups.movie.easynews: request failed - {err}", "warning")
+            return self._return_results("movie", sources)
 
     @staticmethod
     def title_check(post_title, simple_info):
