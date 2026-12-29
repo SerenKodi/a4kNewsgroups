@@ -209,6 +209,59 @@ class NewznabUnitTest(SerenTestCase):
             self.assertEqual(1, len(res))
             self.assertEqual("easynews", res[0]["scraper"])
 
+    def test_easynews_timeout_http_and_json_errors_handled_cleanly(self):
+        simple_movie = {"title": "Inception", "year": "2010", "aliases": []}
+        simple_ep = {
+            "show_title": "The Show",
+            "season_number": "1",
+            "episode_number": "2",
+            "absolute_number": "",
+            "isanime": False,
+        }
+
+        with patch.object(common, "get_setting", side_effect=lambda k: "u" if "user" in k else "p"):
+            with patch("requests.get", side_effect=requests.exceptions.ReadTimeout("read timed out")) as mock_get, patch.object(
+                common, "log"
+            ) as mock_log:
+                self.assertEqual([], easynews.sources().movie("Inception", "2010", "tt1375666", simple_movie, {}))
+                self.assertEqual(1, mock_get.call_count)
+                self.assertTrue(
+                    any(
+                        call.args[1] == "warning" and "request failed" in call.args[0]
+                        for call in mock_log.call_args_list
+                    )
+                )
+
+            with patch("requests.get", side_effect=requests.exceptions.ReadTimeout("read timed out")) as mock_get, patch.object(
+                common, "log"
+            ) as mock_log:
+                self.assertEqual([], easynews.sources().episode(simple_ep, {}))
+                self.assertEqual(1, mock_get.call_count)
+                self.assertTrue(
+                    any(
+                        call.args[1] == "warning" and "request failed" in call.args[0]
+                        for call in mock_log.call_args_list
+                    )
+                )
+
+            http_err_resp = Mock()
+            http_err_resp.raise_for_status.side_effect = requests.exceptions.HTTPError("502 Bad Gateway")
+            with patch("requests.get", return_value=http_err_resp) as mock_get:
+                self.assertEqual([], easynews.sources().movie("Inception", "2010", "tt1375666", simple_movie, {}))
+                self.assertEqual(1, mock_get.call_count)
+
+            bad_json_resp = Mock()
+            bad_json_resp.json.side_effect = ValueError("No JSON")
+            with patch("requests.get", return_value=bad_json_resp) as mock_get:
+                self.assertEqual([], easynews.sources().movie("Inception", "2010", "tt1375666", simple_movie, {}))
+                self.assertEqual(1, mock_get.call_count)
+
+            with patch("requests.get", side_effect=PreemptiveCancellation("stop")), patch.object(
+                common, "log"
+            ) as mock_log:
+                self.assertEqual([], easynews.sources().movie("Inception", "2010", "tt1375666", simple_movie, {}))
+                self.assertFalse(any(call.args[1] == "warning" for call in mock_log.call_args_list))
+
 
 class ReleasePackagingAndSerenIntegrationTest(SerenTestCase):
     def setUp(self):
