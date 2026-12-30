@@ -79,7 +79,7 @@ class sources:
     def _return_results(self, source_type, sources, preemptive=False):
         if preemptive:
             common.log(
-                f"a4kNewsgroupssource_typeeasynews: cancellation requested",
+                f"a4kNewsgroups.{source_type}.easynews: cancellation requested",
                 "info",
             )
         elif preemptive is None:
@@ -221,12 +221,12 @@ class sources:
         titles_cleaned = [meta_cleaned, *[clean_title(alias) for alias in aliases]]
         episode_regex = r"(.*)((?:s(\d+) ?e(\d+))|(?:season ?(\d+) ?(?:episode|ep) ?(\d+))|(?: (\d+) ?x ?(\d+)))(.*)"
 
-        split = re.split(rf"{simple_info.get('year')}", post_cleaned, 1, re.I)[0]
+        split = re.split(rf"{simple_info.get('year')}", post_cleaned, maxsplit=1, flags=re.I)[0]
         split = re.split(
             rf"{'|'.join(_resolutions)}",
             split,
-            1,
-            re.I,
+            maxsplit=1,
+            flags=re.I,
         )[0]
         split = split.rstrip()
 
